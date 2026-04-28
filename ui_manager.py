@@ -23,7 +23,7 @@ class UIManager:
         self.selected_unit = None
         self.message_text = ""
         self.message_timer = 0
-        self.show_turn_indicator = False
+        self._showing_turn_indicator = False
         self.turn_indicator_text = ""
         self.turn_indicator_timer = 0
         
@@ -74,7 +74,7 @@ class UIManager:
     def show_turn_indicator(self, text, duration=1500):
         """显示回合提示"""
         self.turn_indicator_text = text
-        self.show_turn_indicator = True
+        self._showing_turn_indicator = True
         self.turn_indicator_timer = pygame.time.get_ticks() + duration
     
     def update(self):
@@ -88,7 +88,7 @@ class UIManager:
         
         # 检查回合提示计时器
         if self.turn_indicator_timer > 0 and current_time > self.turn_indicator_timer:
-            self.show_turn_indicator = False
+            self._showing_turn_indicator = False
             self.turn_indicator_timer = 0
     
     def draw_text(self, text, x, y, size=20, color=WHITE, center=False):
@@ -357,7 +357,7 @@ class UIManager:
     
     def draw_turn_indicator(self):
         """绘制回合提示"""
-        if self.show_turn_indicator:
+        if self._showing_turn_indicator:
             indicator_width = 400
             indicator_height = 80
             indicator_x = SCREEN_WIDTH // 2 - indicator_width // 2
