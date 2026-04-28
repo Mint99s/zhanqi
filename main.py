@@ -195,10 +195,9 @@ class TacticalRPG:
     def handle_ui_action(self, action, data):
         """处理UI动作"""
         if self.game_state == STATE_MENU:
-            if action == "level":
-                if data <= self.unlocked_levels:
-                    self.load_level(data)
-                    self.game_state = STATE_PLAYING
+            if action == "start_game":
+                # 进入关卡选择界面
+                self.game_state = STATE_PLAYING
             elif action == "exit":
                 pygame.quit()
                 sys.exit()
@@ -208,7 +207,6 @@ class TacticalRPG:
             if action == "select_level":
                 if data <= self.unlocked_levels:
                     self.load_level(data)
-                    self.game_state = STATE_PLAYING
             elif action == "back":
                 self.game_state = STATE_MENU
         
@@ -225,7 +223,6 @@ class TacticalRPG:
                 if next_level < len(LEVELS):
                     self.unlocked_levels = max(self.unlocked_levels, next_level)
                     self.load_level(next_level)
-                    self.game_state = STATE_PLAYING
                 else:
                     # 所有关卡完成
                     self.game_state = STATE_MENU
@@ -235,7 +232,6 @@ class TacticalRPG:
         elif self.game_state == STATE_DEFEAT:
             if action == "retry":
                 self.load_level(self.current_level)
-                self.game_state = STATE_PLAYING
             elif action == "menu":
                 self.game_state = STATE_MENU
     

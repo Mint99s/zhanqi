@@ -132,35 +132,41 @@ class UIManager:
         self.screen.fill((30, 30, 60))
         
         # 标题
-        self.draw_text("战棋游戏", SCREEN_WIDTH // 2, 100, 48, YELLOW, center=True)
-        self.draw_text("Tactical RPG", SCREEN_WIDTH // 2, 150, 24, GRAY, center=True)
+        self.draw_text("战棋游戏", SCREEN_WIDTH // 2, 120, 56, YELLOW, center=True)
+        self.draw_text("Tactical RPG", SCREEN_WIDTH // 2, 190, 28, GRAY, center=True)
+        
+        # 装饰线
+        pygame.draw.line(self.screen, YELLOW, 
+                        (SCREEN_WIDTH // 2 - 150, 230), 
+                        (SCREEN_WIDTH // 2 + 150, 230), 3)
         
         # 菜单按钮
         buttons = []
         
-        for i, level in enumerate(LEVELS):
-            btn_text = f"{level['name']}"
-            btn_y = 220 + i * 70
-            btn_rect = self.draw_button(
-                btn_text, 
-                SCREEN_WIDTH // 2 - 150, btn_y, 
-                300, 50,
-                (50, 80, 120), (80, 120, 180)
-            )
-            buttons.append(("level", i, btn_rect))
+        # 开始游戏按钮
+        start_rect = self.draw_button(
+            "开始游戏",
+            SCREEN_WIDTH // 2 - 150, 280,
+            300, 60,
+            (50, 100, 50), (80, 150, 80)
+        )
+        buttons.append(("start_game", None, start_rect))
         
         # 退出按钮
         exit_rect = self.draw_button(
             "退出游戏",
-            SCREEN_WIDTH // 2 - 150, 450,
-            300, 50,
+            SCREEN_WIDTH // 2 - 150, 370,
+            300, 60,
             (120, 50, 50), (180, 80, 80)
         )
         buttons.append(("exit", None, exit_rect))
         
+        # 版本信息
+        self.draw_text("版本 1.0", SCREEN_WIDTH // 2, SCREEN_HEIGHT - 40, 14, GRAY, center=True)
+        
         self.buttons = buttons
     
-    def draw_level_select(self, current_level):
+    def draw_level_select(self, unlocked_levels):
         """绘制关卡选择"""
         self.screen.fill((30, 30, 60))
         
@@ -169,7 +175,7 @@ class UIManager:
         buttons = []
         
         for i, level in enumerate(LEVELS):
-            unlocked = i <= current_level
+            unlocked = i <= unlocked_levels
             
             if unlocked:
                 color = (50, 80, 120)
